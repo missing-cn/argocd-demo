@@ -1,0 +1,62 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-rolling
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-org/argocd-demo-repo.git
+    targetRevision: HEAD
+    path: overlays/Rolling
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-rolling
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-blue-green
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-org/argocd-demo-repo.git
+    targetRevision: HEAD
+    path: overlays/Blue-Green
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-blue-green
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-canary
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-org/argocd-demo-repo.git
+    targetRevision: HEAD
+    path: overlays/Canary
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-canary
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true

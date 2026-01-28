@@ -1,0 +1,15 @@
+resources:
+- ../../base
+
+patches:
+- target:
+    kind: Deployment
+    name: demo-app
+  patch: |-
+    - op: replace
+      path: /spec/strategy
+      value:
+        type: RollingUpdate
+        rollingUpdate:
+          maxSurge: 25%
+          maxUnavailable: 25%

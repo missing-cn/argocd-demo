@@ -1,0 +1,16 @@
+resources:
+- ../../base
+- rollout.yaml
+
+# We use Kustomize to "replace" the Deployment with a Rollout
+# Note: In a real scenario, you'd likely exclude deployment.yaml in kustomization
+# but here we show an alternative way: removing the deployment and adding rollout.
+# For simplicity, we'll just not include deployment.yaml in the resources of this overlay
+# but base includes it. So we need to delete it.
+
+patches:
+- target:
+    kind: Deployment
+    name: demo-app
+  patch: |-
+    $patch: delete

@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: demo-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: demo-app
+  template:
+    metadata:
+      labels:
+        app: demo-app
+    spec:
+      containers:
+      - name: demo-app
+        image: busybox:latest
+        command: ["/bin/sh", "-c"]
+        args:
+        - |
+          while true; do
+            echo -e "HTTP/1.1 200 OK\n\nI'm V1" | nc -l -p 80
+          done
+        ports:
+        - containerPort: 80
+  strategy:
+    blueGreen:
+      activeService: demo-app
+      autoPromotionEnabled: false

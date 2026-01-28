@@ -1,0 +1,10 @@
+resources:
+- ../../base
+- rollout.yaml
+
+patches:
+- target:
+    kind: Deployment
+    name: demo-app
+  patch: |-
+    $patch: delete
